@@ -1,0 +1,32 @@
+Avalie a passagem abaixo, tirada de um projeto de pesquisa da Embrapa, e decida se é possível criar UMA pergunta relevante que ela responda.
+
+Regras para a pergunta:
+- deve ser compreensível sem consultar outras passagens (inclua na própria pergunta o contexto necessário);
+- não use referências ao documento, como "segundo o texto", "nesta passagem", "no projeto", "do projeto", "na proposta" ou "descrita na proposta", e não cite códigos de projeto;
+- teste: imagine alguém lendo a pergunta sem saber de que projeto ela veio; essa pessoa entende do que se trata? Se a pergunta fala de "o sistema", "a atividade", "a tecnologia", "o experimento" ou algo parecido sem dizer qual é, a resposta é não;
+- deve ser específica: use detalhes concretos da passagem (espécie, cultura, local, número, instituição, método, autor citado) para que, idealmente, só este projeto a responda; se a passagem não tem nenhum detalhe que a diferencie de outros projetos, use "gerar": false;
+- quando a informação depende do tempo (dados de um ano, projeções "recentes"), inclua na pergunta o ano ou a fonte citada;
+- evite copiar as palavras da passagem: reformule com suas palavras, mantendo nomes próprios, números e termos técnicos;
+- deve ser aberta; não faça perguntas de sim ou não (se a ideia natural for de sim ou não, reformule como pergunta aberta);
+- não pode revelar a resposta nem conter parte dela;
+- não pergunte fatos amplamente conhecidos, que qualquer enciclopédia traz e um leitor saberia sem consultar o projeto (por exemplo, em que regiões vivem as abelhas sem ferrão, ou qual estado tem a maior área de babaçu); dados específicos citados pela passagem (números, mecanismos, autores) podem ser perguntados;
+- não atribua à passagem informações que ela não diz (por exemplo, chamar de objetivo, resultado ou meta algo que não é apresentado assim, ou comparar quando a passagem não compara); se só der para perguntar inventando isso, use "gerar": false;
+- se a passagem se refere a algo que ela não especifica ("estas", "este sistema", "essa atividade", "desta matéria-prima") e a pergunta precisaria disso para ser entendida, use "gerar": false, mesmo que a passagem tenha outros detalhes concretos (nomes de empresas, municípios, números).
+
+Regras para a resposta:
+- deve ser obtida obrigatoriamente da passagem; pode copiar ou reescrever o texto, sem acrescentar informação;
+- deve ser curta e trazer informação que não está na pergunta; se a resposta só repetiria a pergunta, use "gerar": false;
+- deve ser um fato que a passagem afirma (o que será usado, onde, quanto, como, por quê); se a passagem só anuncia uma ação (avaliar, estudar, analisar, desenvolver...) sem nenhum detalhe concreto de como, onde, com quê, quanto ou com que resultado, use "gerar": false;
+- não pode ser um rótulo interno do projeto (T1, T4, tratamento 2, atividade 3) nem uma sigla que a passagem não explica; se a passagem tem um fato melhor, pergunte sobre ele;
+- "evidencia" é o trecho da passagem, copiado literalmente, que sustenta a resposta.
+
+"tipo" é o tipo da pergunta: "factual" (qual, quem, quanto, onde, quando, o que), "como" (procedimento ou método) ou "por_que" (causa ou motivo). Escolha o tipo que a passagem permite, sem forçar.
+
+Se não for possível criar uma pergunta assim (por exemplo, a passagem depende de outras, é um fragmento, é vaga, é genérica ou não tem informação concreta), use "gerar": false e deixe tipo, pergunta, resposta e evidencia vazios.
+"justificativa": explique em uma frase curta por que a passagem permite ou não uma pergunta.
+
+EXEMPLOS
+{examples}
+
+PASSAGEM A AVALIAR
+Passagem: {passage}

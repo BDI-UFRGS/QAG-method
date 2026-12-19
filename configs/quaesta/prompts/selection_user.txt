@@ -1,0 +1,30 @@
+Analise TODAS as frases do campo completo abaixo e selecione todas as passagens adequadas para servir como respostas a perguntas.
+
+Uma passagem adequada deve:
+- expressar uma informação completa e factual;
+- ser compreensível sem consultar frases não selecionadas;
+- permitir a criação de uma ou mais perguntas específicas e significativas;
+- conter somente texto presente no campo;
+- conter uma frase ou o menor conjunto necessário de frases.
+
+Regras de seleção:
+- selecione passagens mínimas: não inclua uma frase se a passagem continuar completa sem ela;
+- uma frase nunca pode aparecer em duas passagens diferentes;
+- se uma frase só faz sentido com outra (por pronome, referência ou explicação incompleta), inclua as duas na mesma passagem, com toda a cadeia de dependência; é preferível juntar frases a descartar uma frase que não faz sentido sozinha;
+- as frases de uma passagem não precisam ser vizinhas: inclua apenas as frases das quais a passagem realmente depende (por exemplo [2, 5], se a frase 5 depende apenas da 2);
+- preserve a ordem original;
+- uma única frase pode conter mais de um fato e continuar sendo uma única passagem;
+- não selecione títulos, cabeçalhos numerados (por exemplo "2.1. Gestão do Projeto"), rótulos, listas de palavras-chave, enumerações sem explicação, fragmentos ou conteúdo meramente nominal;
+- não reescreva as frases;
+- para cada passagem, pense em quais perguntas ela responde, mas não as escreva na saída;
+- se nada for adequado, retorne uma lista vazia.
+
+{examples}FORMATO OBRIGATÓRIO
+Retorne somente um objeto JSON neste formato:
+{"passages": [{"sentence_ids": [2, 5]}, {"sentence_ids": [7]}]}
+
+TRECHO DO CAMPO COMPLETO A SER ANALISADO
+Nome do campo: {field_name}
+
+Frases:
+{numbered_sentences}

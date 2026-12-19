@@ -1,0 +1,239 @@
+{
+  "corpus": {
+    "id_field": "metadados.codigoprojeto",
+    "fields_key": "chunks_est",
+    "drop_fields": [
+      "palavrachave",
+      "tituloprojeto",
+      "tituloplanodeacao",
+      "tituloresultado",
+      "tituloatividade"
+    ],
+    "drop_fields_containing": [],
+    "drop_fields_with_words": [],
+    "min_words_per_field": 0
+  },
+  "sentences": {
+    "abbreviations": [
+      "al.",
+      "aprox.",
+      "art.",
+      "dr.",
+      "dra.",
+      "etc.",
+      "ex.",
+      "fig.",
+      "n.",
+      "no.",
+      "p.",
+      "pp.",
+      "prof.",
+      "profa.",
+      "sr.",
+      "sra.",
+      "vs."
+    ]
+  },
+  "selection": {
+    "system_prompt": "prompts/selection_system.txt",
+    "user_prompt": "prompts/selection_user.txt",
+    "demonstrations": "selection_demonstrations.txt"
+  },
+  "passage_filter": {
+    "spacy_model": "pt_core_news_md",
+    "max_words": 10,
+    "max_words_future": 10,
+    "tests": [
+      "infinitive",
+      "noun",
+      "future"
+    ],
+    "justification_markers": [
+      "para",
+      "por meio de",
+      "através de",
+      "visando",
+      "a fim de",
+      "com o objetivo de",
+      "com a finalidade de",
+      "de modo a",
+      "de forma a",
+      "pois",
+      "porque",
+      "uma vez que",
+      "já que",
+      "devido",
+      "servindo",
+      "garantindo",
+      "permitindo",
+      "possibilitando"
+    ]
+  },
+  "generation": {
+    "system_prompt": "prompts/generation_system.txt",
+    "user_prompt": "prompts/generation_user.txt",
+    "demonstrations": "qa_demonstrations.json",
+    "demonstration_template": "Exemplo {number}\nPassagem: {passage}\nSaída: {output}\n",
+    "output_keys": {
+      "generate": "gerar",
+      "type": "tipo",
+      "question": "pergunta",
+      "answer": "resposta",
+      "evidence": "evidencia",
+      "justification": "justificativa"
+    },
+    "question_types": [
+      "factual",
+      "como",
+      "por_que"
+    ],
+    "pairs_per_document": 2,
+    "max_tries": 20,
+    "skip_passages_matching": [
+      "(?i)^\\W*objetivos?\\b"
+    ],
+    "skip_passages_starting_with_infinitive": true,
+    "spacy_model": "pt_core_news_md"
+  },
+  "validation": {
+    "word_pattern": "[A-Za-zÀ-ÿ]+",
+    "min_word_length": 4,
+    "stem_length": 5,
+    "stopwords": [
+      "ainda",
+      "além",
+      "após",
+      "assim",
+      "através",
+      "cada",
+      "como",
+      "desde",
+      "deve",
+      "devem",
+      "durante",
+      "entre",
+      "então",
+      "essa",
+      "essas",
+      "esse",
+      "esses",
+      "esta",
+      "estas",
+      "este",
+      "estes",
+      "está",
+      "estão",
+      "foram",
+      "forma",
+      "isso",
+      "isto",
+      "mais",
+      "meio",
+      "menos",
+      "mesmo",
+      "onde",
+      "outra",
+      "outras",
+      "outro",
+      "outros",
+      "para",
+      "pela",
+      "pelas",
+      "pelo",
+      "pelos",
+      "pode",
+      "podem",
+      "pois",
+      "porque",
+      "projeto",
+      "proposta",
+      "quais",
+      "qual",
+      "quando",
+      "quanto",
+      "quem",
+      "realizada",
+      "realizadas",
+      "realizado",
+      "realizados",
+      "realização",
+      "sendo",
+      "será",
+      "serão",
+      "seus",
+      "sobre",
+      "suas",
+      "também",
+      "toda",
+      "todas",
+      "todo",
+      "todos"
+    ],
+    "duplicate_threshold": 0.6,
+    "answer_repeat_threshold": 0.8,
+    "interrogatives": "(?i)\\b(qual|quais|quem|quando|onde|como|por que|porque|quanto|quanta|quantos|quantas|o que|que)\\b",
+    "interrogative_window": 4,
+    "text_reference": "(?i)\\b(segundo o texto|no texto|do texto|nesta passagem|na passagem|neste trecho|no trecho|neste projeto|nesta proposta|deste projeto|desta proposta)\\b",
+    "document_id": "\\b\\d{13}\\b",
+    "document_reference": "(?i)\\b(projetos?|propostas?)\\b",
+    "internal_label": "(?<!\\w)(?:(?i:subprojetos?|atividades?|tratamentos?|etapas?|fases?|metas?|planos? de ação|ações|ação|experimentos?|objetivos?(?: específicos?)?)|PA)\\s+(?:\\d+(?:\\.\\d+)*\\b|[IVX]+\\b|(?i:\\([ivx]{1,4}\\)|\\([a-z]\\)))",
+    "included_flags": [
+      "evidence_not_found",
+      "possible_yes_no"
+    ]
+  },
+  "judge": {
+    "system_prompt": "prompts/judge_system.txt",
+    "user_prompt": "prompts/judge_user.txt",
+    "criteria": [
+      "clara",
+      "correta",
+      "especifica",
+      "natural"
+    ],
+    "levels": [
+      "sim",
+      "parcialmente",
+      "nao"
+    ],
+    "justification_key": "justificativa"
+  },
+  "retrieval": {
+    "stopwords_language": "pt",
+    "document_prefix": "title: none | text: ",
+    "query_prefixes": {
+      "search": "task: search result | query: ",
+      "qa": "task: question answering | query: "
+    },
+    "embedding_context": 2048,
+    "tokenizer_check_sentences": [
+      "A mandioca tolera solos arenosos e de baixa fertilidade.",
+      "O cronograma prevê três etapas: diagnóstico, experimentação e validação com produtores.",
+      "Avaliar o teor de matéria orgânica (MO) em 12 áreas, com 4 repetições cada."
+    ]
+  },
+  "lexical_overlap": {
+    "spacy_model": "pt_core_news_md",
+    "loose_references": [
+      "ele",
+      "ela",
+      "eles",
+      "elas",
+      "isso",
+      "isto",
+      "aquilo",
+      "este",
+      "esta",
+      "estes",
+      "estas",
+      "esse",
+      "essa",
+      "esses",
+      "essas",
+      "aquele",
+      "aquela",
+      "aqueles",
+      "aquelas"
+    ]
+  }
+}

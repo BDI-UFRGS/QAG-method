@@ -1,0 +1,48 @@
+{
+  "positive": [
+    {
+      "doc_id": "0000000000001",
+      "passage": "O grão-azul perde até 30% da colheita por causa do fungo Fusarium imaginarium, que se espalha em períodos de alta umidade.",
+      "type": "por_que",
+      "question": "Por que a colheita do grão-azul pode ter perdas de até 30%?",
+      "answer": "Por causa do fungo Fusarium imaginarium, que se espalha em períodos de alta umidade.",
+      "evidence": "por causa do fungo Fusarium imaginarium, que se espalha em períodos de alta umidade",
+      "justification": "A passagem explica a causa das perdas; a cultura e o percentual tornam a pergunta específica e compreensível sozinha."
+    },
+    {
+      "doc_id": "0000000000002",
+      "passage": "As amostras de folhas de grão-azul serão secas a 60 °C por 48 horas e moídas em moinho de facas antes da análise de nitrogênio.",
+      "type": "como",
+      "question": "Como as folhas de grão-azul serão preparadas antes da análise de nitrogênio?",
+      "answer": "Serão secas a 60 °C por 48 horas e moídas em moinho de facas.",
+      "evidence": "serão secas a 60 °C por 48 horas e moídas em moinho de facas",
+      "justification": "Procedimento concreto; a cultura e a análise dão contexto sem depender de outras passagens."
+    },
+    {
+      "doc_id": "0000000000003",
+      "passage": "Os ensaios de campo com a cultivar Azulão, de grão-azul, serão instalados nos municípios de Pedra Clara e Rio Manso.",
+      "type": "factual",
+      "question": "Em que municípios serão instalados os ensaios de campo da cultivar Azulão de grão-azul?",
+      "answer": "Pedra Clara e Rio Manso.",
+      "evidence": "nos municípios de Pedra Clara e Rio Manso",
+      "justification": "Localização concreta; o nome da cultivar torna a pergunta específica e ela não revela a resposta."
+    }
+  ],
+  "negative": [
+    {
+      "doc_id": "0000000000004",
+      "passage": "Estes serão aplicados em três doses nas parcelas descritas anteriormente.",
+      "justification": "\"Estes\" e \"parcelas descritas anteriormente\" se referem a algo de fora da passagem; não é possível formular uma pergunta compreensível sozinha."
+    },
+    {
+      "doc_id": "0000000000005",
+      "passage": "A equipe do projeto se reunirá periodicamente para acompanhar o andamento das atividades.",
+      "justification": "Não há nenhum detalhe que identifique este projeto; a pergunta serviria para muitos projetos e teria várias respostas corretas."
+    },
+    {
+      "doc_id": "0000000000006",
+      "passage": "Serão avaliados os efeitos dos tratamentos sobre a cultura.",
+      "justification": "A passagem só anuncia uma avaliação, sem dizer quais tratamentos, qual cultura ou com que resultado; a resposta só repetiria a pergunta."
+    }
+  ]
+}

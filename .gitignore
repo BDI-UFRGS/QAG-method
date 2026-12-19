@@ -1,0 +1,12 @@
+# Corpus, outputs, progress files and vectors must never be committed.
+*.json
+*.jsonl
+*.npy
+*.txt
+!configs/**/*.json
+!configs/**/*.txt
+!requirements.txt
+
+__pycache__/
+.DS_Store
+.claude/

@@ -1,0 +1,27 @@
+Avalie a pergunta e a resposta abaixo, que foram geradas a partir da passagem.
+
+Para cada critério, responda "sim", "parcialmente" ou "nao". Use "parcialmente" quando o critério é atendido em parte.
+
+Critérios:
+1. clara: a pergunta é bem escrita e tem uma só leitura possível.
+   - "nao": erro de gramática que atrapalha o entendimento; frase cortada; duas perguntas numa só.
+   - Erro pequeno que não atrapalha (ex.: uma vírgula): "sim".
+2. correta: a resposta responde à pergunta, e a passagem sustenta a resposta. A resposta pode parafrasear a passagem.
+   - "nao": a passagem não sustenta a resposta; a resposta está errada; a resposta fala de outra coisa que não a pergunta.
+   - "parcialmente": a resposta traz informação sustentada pela passagem, mas deixa de responder a uma parte do que foi pedido.
+   - Julgue só pela passagem, não pelo que você sabe do assunto.
+3. especifica: alguém que não conhece o projeto entende a pergunta, e a resposta é definida.
+   - Avalie este critério lendo a pergunta isoladamente, como se ela tivesse sido digitada num sistema de busca por alguém que não viu a passagem. Não use a passagem para descobrir a que a pergunta se refere.
+   - "nao": depende de contexto ausente ("o sistema", "o projeto", "os tratamentos"); usa um rótulo interno ("tratamento 2", "subprojeto 3"); entrega a resposta, ou parte dela; a resposta é conhecimento geral, que se acerta sem buscar.
+   - Citar o assunto, a cultura, o local ou o código do projeto para localizar o que se procura é uma pista legítima, não "entregar a resposta". Entregar a resposta é a pergunta já conter a informação que ela pede.
+4. natural: é plausível que alguém da área formule a pergunta dessa maneira ao consultar o acervo.
+   - "nao": parece a frase da passagem com um ponto de interrogação; é estranha ou artificial.
+   - O tempo verbal no futuro não afeta este critério: uma pergunta no futuro ("Que cultivar será usada...?") pode ser natural.
+
+"justificativa": explique em uma ou duas frases curtas os critérios que não receberam "sim".
+
+Passagem:
+{passage}
+
+Pergunta: {question}
+Resposta: {answer}
