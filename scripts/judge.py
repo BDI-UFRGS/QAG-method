@@ -66,11 +66,11 @@ def main() -> None:
     parser.add_argument("sample_json", type=Path)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    # Any model served by Ollama can replace the default (the TCC used qwen3:14b). The sampling defaults are
+    # Any model served by Ollama can replace the default (the case study used qwen3:14b). The sampling defaults are
     # the ones its model card recommends for the thinking mode; use the recommendations of the model you choose.
     parser.add_argument("--model", default="qwen3:14b")
     parser.add_argument("--think", action=argparse.BooleanOptionalAction, default=True,
-                        help="Reasoning mode, on by default as in the TCC. Use --no-think with a model "
+                        help="Reasoning mode, on by default as in the case study. Use --no-think with a model "
                              "that has no reasoning mode, or every item fails.")
     parser.add_argument("--temperature", type=float, default=0.6)
     parser.add_argument("--top-p", type=float, default=0.95)

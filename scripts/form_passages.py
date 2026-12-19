@@ -243,7 +243,7 @@ def main() -> None:
     parser.add_argument("corpus_json", type=Path, help="Output of prepare_corpus.py.")
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    # Any instruction-following model served by Ollama can replace the default (the TCC used gpt-oss:20b).
+    # Any instruction-following model served by Ollama can replace the default (the case study used gpt-oss:20b).
     parser.add_argument("--model", default="gpt-oss:20b")
     parser.add_argument("--think", choices=["low", "medium", "high", "none"], default="low",
                         help="Reasoning level, for models that support it (gpt-oss); 'none' leaves it out.")
@@ -296,7 +296,7 @@ def main() -> None:
     failed = [(d, f) for d, fields in documents for f in fields if (d, f) not in done]
     if failed:
         log(f"{len(failed):,} field(s) failed (see the progress file). Run again to retry them; for runaway "
-            "outputs, a smaller --chunk-chars helps (the TCC used 10000).")
+            "outputs, a smaller --chunk-chars helps (the case study used 10000).")
         sys.exit(1)
 
     passages: dict[str, list[str]] = {}

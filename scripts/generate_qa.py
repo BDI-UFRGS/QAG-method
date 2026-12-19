@@ -245,7 +245,7 @@ def main() -> None:
     parser.add_argument("passages_json", type=Path, help="Output of form_passages.py.")
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    # Any instruction-following model served by Ollama can replace the default (the TCC used gpt-oss:20b).
+    # Any instruction-following model served by Ollama can replace the default (the case study used gpt-oss:20b).
     parser.add_argument("--model", default="gpt-oss:20b")
     parser.add_argument("--think", choices=["low", "medium", "high", "none"], default="low",
                         help="Reasoning level, for models that support it (gpt-oss); 'none' leaves it out.")

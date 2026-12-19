@@ -118,7 +118,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--vectors", type=Path, required=True, help="Folder for the vectors.")
     parser.add_argument("--part-tokens", type=int, default=128, help="Maximum part size in tokens, prefix included.")
-    # Any embedding model served by Ollama can replace the default (the TCC used embeddinggemma); set its
+    # Any embedding model served by Ollama can replace the default (the case study used embeddinggemma); set its
     # prefixes and context window in the "retrieval" section of the config.
     parser.add_argument("--model", default="embeddinggemma")
     parser.add_argument("--tokenizer", type=Path,

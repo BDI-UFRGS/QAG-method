@@ -2,24 +2,24 @@
 
 A method to generate question–answer (QA) pairs from a domain-specific, internal-use document base, running every model locally. Each pair keeps the document and the passage it came from, so the dataset can be used to evaluate retrieval and retrieval-augmented generation (RAG) systems over that base.
 
-The method was proposed and evaluated in the undergraduate final project (TCC) cited below, with the Quaesta system as case study: 7,840 research project proposals of Embrapa, in Brazilian Portuguese. This repository is the generic version of that code. The method is the same; everything that depends on the document base is in a configuration folder (`configs/quaesta/` holds the one used in the TCC).
+The method was proposed and evaluated in the undergraduate final project (TCC) cited below, with the Quaesta system as case study: 7,840 research project proposals of Embrapa, in Brazilian Portuguese. This repository is the generic version of that code. The method is the same; everything that depends on the document base is in a configuration folder (`configs/quaesta/` holds the one of the case study).
 
 No document text leaves the machine: the scripts only talk to an [Ollama](https://ollama.com) server on `localhost`.
 
 ## Stages
 
-| Stage (TCC section) | Script | Input → output |
+| Stage | Script | Input → output |
 |---|---|---|
-| 1. Corpus preparation (5.1) | `scripts/prepare_corpus.py` | corpus → `{document id: {field: text}}`, without the fields of little use for generation |
-| 2. Passage formation (5.2) | `scripts/form_passages.py` | prepared corpus → `{document id: [passage, ...]}` |
-| 3. Generation and validation (5.3, 5.4) | `scripts/generate_qa.py` | passages → dataset `{document id: [{question, answer, passage}]}` |
-| Evaluation: LLM judge (5.5.2) | `scripts/judge.py` | sample of pairs → ratings per criterion |
-| Evaluation: retrieval (5.5.5) | `scripts/bm25.py`, `scripts/dense.py` | full corpus + dataset → Hit@k, MRR@10 and median rank of the source field and document |
+| 1. Corpus preparation | `scripts/prepare_corpus.py` | corpus → `{document id: {field: text}}`, without the fields of little use for generation |
+| 2. Passage formation | `scripts/form_passages.py` | prepared corpus → `{document id: [passage, ...]}` |
+| 3. Generation and validation | `scripts/generate_qa.py` | passages → dataset `{document id: [{question, answer, passage}]}` |
+| Evaluation: LLM judge | `scripts/judge.py` | sample of pairs → ratings per criterion |
+| Evaluation: retrieval | `scripts/bm25.py`, `scripts/dense.py` | full corpus + dataset → Hit@k, MRR@10 and median rank of the source field and document |
 
-`scripts/common.py` holds the code shared by the scripts. The `analysis/` folder has the analyses used in the TCC:
+`scripts/common.py` holds the code shared by the scripts. The `analysis/` folder has the analyses of the case study:
 
-- `agreement.py`: agreement between raters (5.5.4);
-- `lexical_overlap.py`: how much the questions copy the words of the passage (5.5.3);
+- `agreement.py`: agreement between raters;
+- `lexical_overlap.py`: how much the questions copy the words of the passage;
 - `run_stats.py`: run time, calls and tokens of stages 2 and 3;
 - `compare_retrieval.py`: two retrieval runs compared question by question.
 
@@ -31,16 +31,16 @@ No document text leaves the machine: the scripts only talk to an [Ollama](https:
 
 ## Requirements
 
-- Python 3.11 (the TCC used 3.11).
-- `pip install -r requirements.txt`, then the spaCy model of the corpus language (`python -m spacy download pt_core_news_md`). The TCC used spaCy 3.8.16 and `pt_core_news_md` 3.8.0.
-- Ollama, with the models you choose. The TCC used `ollama pull gpt-oss:20b` (stages 2 and 3), `ollama pull qwen3:14b` (judge) and `ollama pull embeddinggemma` (dense search).
+- Python 3.11.
+- `pip install -r requirements.txt`, then the spaCy model of the corpus language (`python -m spacy download pt_core_news_md`). The case study used spaCy 3.8.16 and `pt_core_news_md` 3.8.0.
+- Ollama, with the models you choose. The case study used `ollama pull gpt-oss:20b` (stages 2 and 3), `ollama pull qwen3:14b` (judge) and `ollama pull embeddinggemma` (dense search).
 - Dense search, optional but much faster: the model's `tokenizer.model` (for embeddinggemma, from [google/embeddinggemma-300m](https://huggingface.co/google/embeddinggemma-300m)), to count tokens locally.
 
 Any model served by Ollama can replace the defaults, with `--model`. Each script states this next to the option.
 
 ## Usage
 
-The commands use the TCC configuration. Every script prints its progress to the terminal. Stages 2 and 3, the judge and the dense search save their progress, so running the same command again continues where it stopped.
+The commands use the Quaesta configuration. Every script prints its progress to the terminal. Stages 2 and 3, the judge and the dense search save their progress, so running the same command again continues where it stopped.
 
 ```bash
 CONFIG=configs/quaesta/config.json
@@ -98,7 +98,7 @@ One folder per document base. `config.json` points to the other files, with path
 
 ### Applying the method to another document base
 
-As described in TCC section 5.6, copy `configs/quaesta/` and change what depends on the documents:
+Copy `configs/quaesta/` and change what depends on the documents:
 
 1. the id path, the fields path and the fields of little use for generation;
 2. the demonstrations, taken from the new documents (or of the same genre and domain), with positive and negative examples;
@@ -110,7 +110,7 @@ Start with the lowest reasoning level when the model has one (`--think low`). Hu
 
 ## Reproducibility
 
-With the TCC configuration, the scripts follow the procedure of the TCC. Outputs may still differ: temperature 0 and a fixed seed do not guarantee the same output across runs, and other versions of Ollama or of the models may change it.
+With the Quaesta configuration, the scripts follow the procedure of the case study. Outputs may still differ: temperature 0 and a fixed seed do not guarantee the same output across runs, and other versions of Ollama or of the models may change it.
 
 ## Citation
 
